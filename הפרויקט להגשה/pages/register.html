@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יד 2 - הרשמה למערכת</title>
+    
+    <link rel="stylesheet" href="../style/register.css">
+</head>
+<body>
+
+    <main class="register-wrapper">
+        
+        <header class="register-header">
+            <div class="badge-promo">🎁 מצטרפים בחינם ומקבלים חשיפה מטורפת</div>
+            <h1>יוצרים חשבון בשניות! ✨</h1>
+            <!-- <p>הצטרפו לקהילת המוכרים והקונים הגדולה ביותר בישראל</p> -->
+        </header>
+
+        <form id="registerForm" class="form-flow">
+            
+            <div class="input-floating-group">
+                <label for="fullName">איך קוראים לך? *</label>
+                <div class="input-wrapper-inner">
+                    <input name="name" type="text" id="fullName" placeholder="ישראל ישראלי" required>
+                    <span class="input-icon-left">👤</span>
+                </div>
+                <p id="not_valid_userName" class="validation">שם משתמש לא תקין</p>
+            </div>
+
+            <div class="input-floating-group">
+                <label for="email">כתובת אימייל *</label>
+                <div class="input-wrapper-inner">
+                    <input name="email" type="email" id="email" placeholder="name@example.com" required>
+                    <span class="input-icon-left">✉️</span>
+                </div>
+                <p id="not_valid_email" class="validation">כתובת אימייל  לא תקינה</p>
+            </div>
+
+            <div class="input-floating-group">
+                <label for="phone">מספר טלפון נייד *</label>
+                <div class="input-wrapper-inner">
+                    <input name="phone" type="tel" id="phone" placeholder="050-0000000" pattern="[0-9]{3}-?[0-9]{7}" required>
+                    <span class="input-icon-left">📱</span>
+                </div>
+                <p id="not_valid_phone" class="validation">מספר טלפון לא תקין</p>
+            </div>
+
+            <div class="input-floating-group">
+                <label for="password">בחר סיסמה חזקה *</label>
+                <div class="input-wrapper-inner">
+                    <input name="password" type="password" id="password" placeholder="לפחות 6 תווים" minlength="6" required>
+                    <span class="input-icon-left">🔒</span>
+                    
+                </div>
+            </div>
+
+            <label class="terms-container">
+                <input type="checkbox" required>
+                <span class="terms-text">
+                    אני מאשר/ת את <a href="#">תקנון האתר</a> וכן קבלת עדכונים והצעות שוות.
+                </span>
+            </label>
+
+            <button type="submit" class="btn-register-submit">
+                בהצלחה, צרו לי חשבון! 🚀
+            </button>
+
+            <div class="switch-to-login">
+                כבר יש לך חשבון?<a href="enterLikeOldCustomer.html?type=customer">התחבר כאן</a>
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="../script/data.js"></script>
+    <script src="../script/ls.js"></script>
+    <script src="../script/register.js"></script>
+</body>
+</html>

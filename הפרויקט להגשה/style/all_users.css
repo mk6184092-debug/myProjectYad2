@@ -1,0 +1,395 @@
+/* יבוא פונטים מודרניים לעברית (Assistant & Rubik) */
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700&display=swap');
+
+/* ==========================================
+   1. משתנים גלובליים - פלטת ירוק יוקרתית
+   ========================================== */
+:root {
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --dark-green: #064e3b;
+    --dark-green-hover: #04382a;
+    --emerald-light: #d1fae5;
+    --mint-accent: #34d399;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --border-accent: rgba(16, 185, 129, 0.3);
+    --radius-xl: 20px;
+    --radius-lg: 14px;
+    --radius: 10px;
+    --shadow-soft: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 20px 40px -8px rgba(6, 78, 59, 0.14);
+    --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    --font-main: 'Assistant', 'Rubik', system-ui, -apple-system, sans-serif;
+}
+
+/* --- איפוס ועיצוב בסיסי --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    direction: rtl;
+}
+
+/* פס גלילה מותאם אישית */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+body {
+    width: 100vw;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.08) 0%, rgba(6, 78, 59, 0.03) 45%, #f8fafc 80%);
+    color: var(--text-main);
+    padding: 50px 40px 80px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   2. הדר וכותרת ראשית
+   ========================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border-color);
+    width: 100%;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--dark-green);
+    letter-spacing: -0.5px;
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.title::before {
+    content: 'מערכת ניהול';
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}
+
+.title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--mint-accent), transparent);
+    border-radius: 2px;
+}
+
+/* עיצוב קישור חזרה לאזור הניהול */
+.header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--dark-green);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 30px;
+    border: 1px solid var(--border-accent);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+.header a::before {
+    content: '➔';
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+.header a:hover {
+    background: var(--dark-green);
+    color: #ffffff;
+    border-color: var(--dark-green);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(6, 78, 59, 0.2);
+}
+
+.header a:hover::before {
+    transform: translateX(4px);
+}
+
+/* מונה לקוחות (Counter Tag) */
+.counter {
+    background: var(--emerald-light);
+    color: var(--dark-green);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.counter strong {
+    color: var(--primary-hover);
+    font-size: 16px;
+}
+
+/* ==========================================
+   3. כרטיסיית המעטפת והטבלה (.card)
+   ========================================== */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-accent);
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+    font-size: 15px;
+}
+
+/* כותרת הטבלה (thead) */
+.table thead {
+    background: #f1f5f9;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.table th {
+    padding: 16px 22px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--dark-green);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+/* שורות הטבלה (tbody) */
+.table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(209, 250, 229, 0.25);
+}
+
+.table td {
+    padding: 16px 22px;
+    color: var(--text-main);
+    vertical-align: middle;
+    font-weight: 600;
+}
+
+/* ==========================================
+   4. כפתורים ושדות קלט
+   ========================================== */
+.btn {
+    padding: 9px 18px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* כפתור עריכה משני */
+.btn-sec {
+    background: #f1f5f9;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-sec:hover {
+    background: #ffffff;
+    border-color: var(--primary);
+    color: var(--dark-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* כפתור ראשי - שמירה */
+.btn-prm {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+}
+
+.btn-prm:hover {
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    transform: translateY(-2px);
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--text-main);
+    background-color: #fff;
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-field:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+
+/* ==========================================
+   5. חלון עריכה (Modal)
+   ========================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(6, 78, 59, 0.4);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    padding: 32px;
+    border-radius: var(--radius-xl);
+    width: 90%;
+    max-width: 480px;
+    box-shadow: var(--shadow-hover);
+    transform: translateY(20px) scale(0.95);
+    transition: var(--transition);
+    border: 1px solid var(--border-accent);
+}
+
+.modal.active .modal-content {
+    transform: translateY(0) scale(1);
+}
+
+.modal-header {
+    margin-bottom: 22px;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--dark-green);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+/* ==========================================
+   6. התאמה למסכים קטנים (Responsive)
+   ========================================== */
+@media (max-width: 768px) {
+    body {
+        padding: 30px 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .title {
+        font-size: 26px;
+    }
+
+    .table th, .table td {
+        padding: 12px 14px;
+        font-size: 14px;
+    }
+}

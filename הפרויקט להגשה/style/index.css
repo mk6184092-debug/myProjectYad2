@@ -1,0 +1,172 @@
+ body {
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .welcome-container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* אנימציית כניסה חיה לכל הדף */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* שדרוג אזור הלוגו שיהיה מרכזי ומלא חיים */
+        .brand-space {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .animated-logo {
+            display: inline-block;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(1, 69, 52, 0.08);
+            border: 2px solid var(--secondary);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .animated-logo:hover {
+            transform: scale(1.08) rotate(3deg);
+            box-shadow: 0 25px 45px rgba(72, 194, 76, 0.2);
+            border-color: var(--green);
+        }
+
+        .animated-logo img {
+            max-width: 130px;
+            height: auto;
+            display: block;
+        }
+
+        .welcome-title {
+            font-size: 36px;
+            color: var(--green2);
+            font-weight: 900;
+            margin: 25px 0 10px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .welcome-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin: 0 0 50px 0;
+        }
+
+        /* רשת האופציות - 4 סוגי כניסות שוברי שגרה */
+        .gateway-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .gate-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 28px;
+            padding: 35px 25px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+        }
+
+        /* אפקט תנועה ייחודי ברקע של כל כרטיס בריחוף */
+        .gate-card::before {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(125, 228, 193, 0.15) 0%, rgba(72, 194, 76, 0.05) 100%);
+            transition: top 0.35s ease;
+            z-index: 0;
+        }
+
+        .gate-card:hover::before {
+            top: 0;
+        }
+
+        .gate-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--green);
+            box-shadow: 0 20px 40px rgba(1, 69, 52, 0.07);
+        }
+
+        .gate-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .gate-card:hover .gate-icon {
+            transform: scale(1.15) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gate-card h3 {
+            font-size: 19px;
+            color: var(--text-main);
+            margin: 0 0 8px 0;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gate-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* כרטיס לקוח חדש מודגש במיוחד (Call To Action) */
+        .gate-card.highlight-gate {
+            border-color: var(--secondary);
+            background: linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%);
+        }
+        
+        .gate-card.highlight-gate::after {
+            content: 'מתחילים כאן';
+            position: absolute;
+            top: 12px;
+            left: -25px;
+            background: var(--green);
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 4px 25px;
+            transform: rotate(-45deg);
+        }
+
+        /* פוטר מעוצב ונקי */
+        .gateway-footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .gateway-footer a {
+            color: var(--accent-strong);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .gateway-footer a:hover {
+            text-decoration: underline;
+        }

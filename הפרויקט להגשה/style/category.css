@@ -1,0 +1,459 @@
+/* ==========================================
+   1. משתנים גלובליים ואיפוס בסיסי
+   ========================================== */
+:root {
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --dark-green: #064e3b;
+    --accent: #34d399;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --radius-lg: 20px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    --shadow-glow: 0 12px 30px rgba(16, 185, 129, 0.15);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* פס גלילה מותאם אישית (Custom Scrollbar) */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+/* רקע דינמי עם גלישת צבעים אקטיבית */
+body {
+    width: 100vw;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 50%, #e6f4f1 100%);
+    background-size: 200% 200%;
+    animation: gradientMove 15s ease infinite;
+    color: var(--text-main);
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ==========================================
+   2. הדר וניווט עליון (Header Glassmorphism)
+   ========================================== */
+header {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 14px 40px;
+    box-shadow: var(--shadow-sm);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+#logo img {
+    max-width: 85px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+    transition: var(--transition);
+}
+
+#logo:hover img {
+    transform: scale(1.08) rotate(-2deg);
+}
+
+nav {
+    display: flex;
+    gap: 6px;
+    background: rgba(241, 245, 249, 0.8);
+    padding: 6px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 8px 20px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 20px;
+    transition: var(--transition);
+    position: relative;
+}
+
+nav a:hover {
+    color: var(--dark-green);
+    background: #ffffff;
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+}
+
+#connectButtons {
+    display: flex;
+    gap: 12px;
+}
+
+#connected, #personalArea {
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+}
+
+#connected {
+    background: var(--dark-green);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
+}
+
+#connected:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.3);
+}
+
+#personalArea {
+    background: #ffffff;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+#personalArea:hover:not(:disabled) {
+    background: #f1f5f9;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   3. אזור החיפוש (Search Bar)
+   ========================================== */
+#searching {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+#searchinForm {
+    display: flex;
+    background: #ffffff;
+    padding: 8px;
+    border-radius: 50px;
+    box-shadow: var(--shadow-md);
+    border: 2px solid transparent;
+    transition: var(--transition);
+}
+
+#searchinForm:focus-within {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-glow);
+    transform: scale(1.02);
+}
+
+#searchInput {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 10px 24px;
+    font-size: 16px;
+    outline: none;
+    color: var(--text-main);
+}
+
+#searchinForm button {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: #ffffff;
+    border: none;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#searchinForm button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}
+
+/* ==========================================
+   4. גריד הכרטיסים (הרחבת הכרטיסיות)
+   ========================================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px 60px 20px;
+}
+
+main, main.grid, #ads-grid {
+    display: grid;
+    /* הוגדל מ-280px ל-360px לקבלת כרטיסים רחבים ומרשימים יותר */
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 32px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* ==========================================
+   5. כרטיס המודעה הדינמי (.ad-card)
+   ========================================== */
+.ad-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+
+/* אפקט ברק עדין ברחף */
+.ad-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.6s;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.ad-card:hover::before {
+    left: 100%;
+}
+
+.ad-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border-color: var(--primary);
+}
+
+/* מעטפת התמונה */
+.ad-img-wrap {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    background-color: #f1f5f9;
+    overflow: hidden;
+}
+
+.ad-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.ad-card:hover .ad-img {
+    transform: scale(1.05);
+}
+
+/* תגית קטגוריה נקייה (ללא עיגול/אפקים פועמים) */
+.ad-badges {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+}
+
+.badge {
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
+    background: rgba(6, 78, 59, 0.85);
+    color: #ffffff;
+    backdrop-filter: blur(4px);
+}
+
+.badge-cat {
+    background: rgba(6, 78, 59, 0.88);
+    color: #ffffff;
+}
+
+/* גוף הכרטיס והטקסטים */
+.ad-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 12px;
+}
+
+.ad-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark-green);
+    line-height: 1.35;
+    transition: var(--transition);
+}
+
+.ad-card:hover .ad-title {
+    color: var(--primary-hover);
+}
+
+.ad-desc {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ad-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--dark-green);
+    margin-top: 6px;
+    letter-spacing: -0.5px;
+}
+
+/* אזור הכפתורים בתחתית */
+.ad-actions {
+    display: flex;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border-color);
+    margin-top: auto;
+}
+
+/* ==========================================
+   6. כפתורי פעולה (.btn)
+   ========================================== */
+.btn {
+    flex: 1;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* כפתור ראשי - פרטים נוספים */
+.btn-prm {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+}
+
+.btn-prm:hover {
+    box-shadow: 0 6px 15px rgba(16, 185, 129, 0.35);
+    transform: translateY(-2px);
+}
+
+/* כפתור משני - מועדפים / עריכה */
+.btn-sec {
+    background: #f1f5f9;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-sec:hover:not(:disabled) {
+    background: #e2e8f0;
+    color: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+/* כפתור אישור */
+.btn-suc {
+    background: var(--dark-green);
+    color: #ffffff;
+}
+
+.btn-suc:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* כפתור מחיקה */
+.btn-dan {
+    background: #fef2f2;
+    color: var(--danger);
+    border: 1px solid #fecaca;
+}
+
+.btn-dan:hover {
+    background: var(--danger);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   7. התאמה לניידים (Mobile)
+   ========================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+
+    nav {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    nav a {
+        white-space: nowrap;
+    }
+
+    main, main.grid, #ads-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .ad-img-wrap {
+        height: 190px;
+    }
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הפרופיל שלי ✨</title>
+    <link rel="stylesheet" href="../style/myProfil.css">
+</head>
+<body>
+
+    <div id="toast" class="toast"></div>
+
+    <div class="profile-page-wrapper">
+        
+        <header class="profile-header">
+            <a href="user.html" class="back-link">
+                <span class="arrow">➔</span> חזרה לאזור האישי
+            </a>
+        </header>
+
+        <main class="profile-card">
+            
+            <div class="avatar-section">
+                <div class="avatar-wrapper">
+                    <div id="avatarInitials" class="avatar-circle"></div>
+                    <button type="button" class="avatar-edit-btn" title="החלף תמונה">📷</button>
+                </div>
+                <h1 class="user-display-name" id="userDisplayName">שם משתמש</h1>
+                <span class="badge-verified">✓ חשבון מאומת</span>
+            </div>
+
+            <form id="profileForm" novalidate>
+                
+                <div class="input-group">
+                    <label for="name">שם משתמש</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="name" name="name" placeholder="הכנס שם משתמש">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">דואר אלקטרוני</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉️</span>
+                        <input type="email" id="email" name="email" placeholder="name@example.com">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">סיסמה</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" name="password" minlength="6" placeholder="••••••••" >
+                        <button type="button" id="togglePasswordBtn" class="toggle-pwd-btn">👁️</button>
+                    </div>
+                    <div class="strength-meter">
+                        <div id="strengthBar" class="strength-bar"></div>
+                    </div>
+                    <span id="strengthText" class="strength-text"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">מספר טלפון</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📞</span>
+                        <input type="tel" id="phone" name="phone" placeholder="050-0000000">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span>שמירת שינויים</span>
+                </button>
+
+            </form>
+        </main>
+    </div>
+
+    <script src="../script/data.js"></script>
+    <script src="../script/ls.js"></script>
+    <script src="../script/myProfil.js"></script>
+</body>
+</html>

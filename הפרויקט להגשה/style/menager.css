@@ -1,0 +1,151 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #f4f6f9 0%, #eef2f7 100%);
+    --green:  #34d399;;
+    --green2: #014534;
+    --accent-soft: #d9f0ea;
+    --accent-strong: #2c8f76;
+    --secondary: #7de4c1;
+    --text-main: #222222;
+    --text-muted: #666666;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-gradient);
+    margin: 0;
+    padding: 40px 20px; /* רווח נעים מהקצוות */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-main);
+    direction: rtl;
+    box-sizing: border-box;
+}
+
+/* --- אזור כותרת וקבלת פנים למנהל --- */
+.admin-header {
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* #logo {
+    width: 75px;
+    height: 75px;
+    background: var(--green);
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(72, 194, 76, 0.2);
+}
+
+#logo::after {
+    content: "2";
+    font-size: 34px;
+    color: white;
+    font-weight: bold;
+} */
+#logo img{
+            width: 100%;          /* התמונה תתפוס את כל רוחב המיכל שלה */
+            max-width: 100px;     /* מונע מהתמונה לגדול מדי במסכים ענקיים */
+            aspect-ratio: 16 / 16; /* שומר על יחס גובה-רוחב של מסך רחב */
+            object-fit: cover;    /* חותך את השוליים אוטומטית כשהמסך משתנה */
+            object-position: center; /* שומר על מרכז התמונה תמיד בפוקוס */
+} 
+
+.welcome-text h1 {
+    font-size: 28px;
+    color: var(--green2);
+    margin: 0 0 8px 0;
+    font-weight: 700;
+}
+
+.welcome-text p {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* --- רשת כרטיסי הניהול (Grid) --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; /* רווח קבוע ומודרני בין הכרטיסים */
+    max-width: 1000px;
+    width: 100%;
+}
+
+/* --- עיצוב כרטיס בודד ברשת --- */
+.dashboard-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(217, 240, 234, 0.4);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* דוחף את הכפתור תמיד לתחתית הכרטיס */
+    transition: all 0.3s ease-in-out;
+}
+
+/* אפקט ריחוף מודרני - הרמה קלה של הכרטיס והוספת צל */
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(1, 69, 52, 0.08);
+    border-color: var(--secondary);
+}
+
+/* עיצוב האייקון בכרטיס */
+.card-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+}
+
+.dashboard-card h3 {
+    font-size: 19px;
+    color: var(--text-main);
+    margin: 0 0 10px 0;
+    font-weight: 600;
+}
+
+.dashboard-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+    flex-grow: 1; /* דואג שכל הטקסטים יתפסו גובה שווה */
+}
+
+/* כפתור בתוך כרטיס האפשרויות */
+.card-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: #f8fafc;
+    color: #4a5568;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.dashboard-card:hover .card-btn {
+    background-color: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+/* --- התאמה מיוחדת לכרטיס התנתקות --- */
+.logout-card:hover .card-btn {
+    background-color: #e53e3e; /* צבע אדום להתנתקות בריחוף */
+    border-color: #e53e3e;
+}

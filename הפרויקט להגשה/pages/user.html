@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יד 2 - האזור האישי שלי</title>
+    <link rel="stylesheet" href="../style/user.css">
+</head>
+<body>
+
+    <header class="user-hero">
+        <div class="hero-right">
+            <div id="logo"><img src="../img/001.gif"></div>
+            <div class="user-greeting">
+                <h1>היי<span id="userName"></span>, שמחים לראות אותך שוב! ✨</h1>
+                <p>כל מה שאת/ה צריך/ה כדי למכור, לקנות ולנהל את המודעות שלך במקום אחד.</p>
+            </div>
+        </div>
+        <button class="cta-quick-sell newItem">
+            <span>➕</span> פרסם מודעה חדשה
+        </button>
+    </header>
+
+    <main class="user-dashboard-grid">
+
+        <div class="action-card highlight-card">
+            <div class="badge">מומלץ</div>
+            <div class="card-icon">🚀</div>
+            <h2>רוצה למכור משהו?</h2>
+            <p>הוסף מוצר, רכב או דירה למכירה בלחיצת כפתור והגע למאות אלפי קונים פוטנציאליים ביום.</p>
+            <button class="action-btn primary-btn newItem">הוספת מוצר חדש</button>
+        </div>
+
+        <div class="action-card sales-explore-card">
+            <div class="card-icon">🛍️</div>
+            <h2>לוח המכירות הכללי</h2>
+            <p>צא לסיור בכלל המודעות והמכירות הפעילות באתר: רכבים, נדל"ן, מוצרי חשמל, ריהוט ועוד.</p>
+            <button class="action-btn explore-btn toAllProducts">צפייה בכל המכירות</button>
+        </div>
+
+        <div class="action-card">
+            <div class="card-icon">📦</div>
+            <h2>המודעות שלי</h2>
+            <p>ערוך מודעות קיימות, הקפץ אותן לראש הרשימה, או סמן כ"נמכר" כשנסגרת עסקה.</p>
+            <button id="toMyProducts"class="action-btn">לניהול המודעות (3)</button>
+        </div>
+
+        <div class="action-card">
+            <div class="notification-dot"></div>
+            <div class="card-icon">💬</div>
+            <h2>צ'אט והודעות</h2>
+            <p>הודעות חדשות מקונים פוטנציאליים שמחכים לתשובה שלך על המוצרים שפרסמת.</p>
+            <button class="action-btn" id="chat">פתח תיבת הודעות</button>
+        </div>
+
+        <div class="action-card">
+            <div class="card-icon">❤️</div>
+            <h2>מודעות ששמרתי</h2>
+            <p>צפה במוצרים, רכבים או נכסים שסימנת בלב כדי לעקוב אחריהם ולראות אם המחיר ירד.</p>
+            <button id="myFevorites" class="action-btn">לפריטים השמורים</button>
+        </div>
+
+        <div class="action-card minimal-card">
+            <div class="card-icon">👤</div>
+            <h2>פרטי חשבון</h2>
+            <p>עדכון מספר טלפון ליצירת קשר, שינוי סיסמה, או עדכון כתובת המגורים שלך.</p>
+            <button id="myProfil" class="action-btn text-btn">עריכת פרופיל</button>
+        </div>
+
+    </main>
+
+    <footer class="user-footer">
+        <a href="../index.html" class="logout-link">🚪 התנתק מהחשבון</a>
+    </footer>
+    <script src="../script/data.js"></script>
+    <script src="../script/ls.js"></script>
+    <script src="../script/user.js"></script>
+
+</body>
+</html>

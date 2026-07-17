@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יד 2 - כניסת לקוח רשום ✨</title>
+    
+    <link rel="stylesheet" href="../style/enterLikeOldCustomer.css"> <!-- חיבור למשתני העיצוב הקיימים שלך -->
+
+</head>
+<body>
+
+    <main class="login-wrapper">
+        
+        <!-- אזור הלוגו המשודרג -->
+        <div id="logo">
+            <img src="../img/001.gif" alt="לוגו יד 2">
+        </div>
+
+        <header class="login-header">
+            <h1>שמחים שחזרת אלינו! ✨</h1>
+            <p>התחבר לחשבון שלך כדי לנהל את המודעות וההודעות</p>
+        </header>
+
+        <!-- טופס הכניסה החדשני -->
+        <form class="form-flow">
+            
+            <!-- שדה שם משתמש -->
+            <div class="input-floating-group">
+                <label for="name">שם משתמש  *</label>
+                <div class="input-wrapper-inner">
+                    <input name="name" id="name" placeholder="הקלד שם משתמש" required>
+                    <span class="input-icon-left">👤</span>
+                </div>
+            </div>
+
+            <!-- שדה סיסמה -->
+            <div class="input-floating-group">
+                <label for="password">סיסמה *</label>
+                <div class="input-wrapper-inner">
+                    <input name="password" id="password" type="password" placeholder="הקלד סיסמה" required>
+                    <span class="input-icon-left">🔒</span>
+                </div>
+            </div>
+
+            <!-- אפשרויות זכירה ושכחת סיסמה
+            <div class="login-options">
+                <label class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <span>זכור אותי במכשיר זה</span>
+                </label>
+                <a href="#" class="forgot-pass">שכחת סיסמה?</a>
+            </div> -->
+
+            <!-- כפתור כניסה מקפיץ -->
+            <button type="submit" class="btn-login-submit">כניסה למערכת 🚀</button>
+
+            <!-- ניווט משלים -->
+            <div class="switch-to-register">
+                עדיין אין לך חשבון? <a href="register.html">הירשם עכשיו בחינם</a>
+            </div>
+
+        </form>
+
+    </main>
+
+    <!-- חיבור הסקריפטים המקוריים שלך לשמירה על הלוגיקה והפונקציונליות -->
+    <script src="../script/data.js"></script>
+    <script src="../script/ls.js"></script>
+    <script src="../script/enterLikeOldCustomer.js"></script>
+
+</body>
+</html>

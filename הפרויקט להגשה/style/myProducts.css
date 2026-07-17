@@ -1,0 +1,481 @@
+/* יבוא פונטים מודרניים ואיכותיים לעברית (Assistant & Rubik) */
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Rubik:wght@500;700&display=swap');
+
+/* ==========================================
+   1. משתנים גלובליים - פלטת ירוק יוקרתית (תואם למועדפים)
+   ========================================== */
+:root {
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --dark-green: #064e3b;
+    --dark-green-hover: #04382a;
+    --emerald-light: #d1fae5;
+    --mint-accent: #34d399;
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --border-subtle: #e2e8f0;
+    --border-accent: rgba(16, 185, 129, 0.3);
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --radius-xl: 20px;
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 8px;
+    --shadow-soft: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 20px 40px -8px rgba(6, 78, 59, 0.14);
+    --shadow-glow: 0 0 25px rgba(16, 185, 129, 0.2);
+    --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    --font-main: 'Assistant', 'Rubik', system-ui, -apple-system, sans-serif;
+}
+
+/* --- איפוס ועיצוב כללי --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+}
+
+/* פס גלילה מעוצב */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+body {
+    width: 100vw;
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.08) 0%, rgba(6, 78, 59, 0.03) 45%, #f8fafc 80%);
+    color: var(--text-primary);
+    direction: rtl;
+    overflow-x: hidden;
+    padding: 50px 40px 80px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.container {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   2. כותרת ראשית והרובריקה העליונה
+   ========================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border-subtle);
+    width: 100%;
+}
+
+.title {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--dark-green);
+    letter-spacing: -0.5px;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+/* תגית מעל הכותרת וכפוס עיטור מתחתיה */
+.title::before {
+    content: 'ניהול אישי';
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+}
+
+.title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    right: 0;
+    width: 70px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--mint-accent), transparent);
+    border-radius: 2px;
+}
+
+/* עיצוב קישור חזרה לאזור האישי */
+a[href="user.html"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--dark-green);
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 30px;
+    border: 1px solid var(--border-accent);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+}
+
+a[href="user.html"]::before {
+    content: '➔';
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+a[href="user.html"]:hover {
+    background: var(--dark-green);
+    color: #ffffff;
+    border-color: var(--dark-green);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(6, 78, 59, 0.2);
+}
+
+a[href="user.html"]:hover::before {
+    transform: translateX(4px);
+    color: #ffffff;
+}
+
+/* ==========================================
+   3. כפתורים רב-שימושיים
+   ========================================== */
+.btn {
+    flex: 1;
+    padding: 12px 18px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: var(--radius-lg);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* כפתור ראשי */
+.btn-prm { 
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: white; 
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+}
+.btn-prm:hover { 
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    transform: translateY(-2px);
+}
+
+/* כפתור משני */
+.btn-sec { 
+    background: #f1f5f9; 
+    border: 1px solid var(--border-subtle); 
+    color: var(--text-primary); 
+}
+.btn-sec:hover { 
+    background: #ffffff; 
+    border-color: var(--primary); 
+    color: var(--dark-green); 
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-soft);
+}
+
+/* כפתור סכנה / מחיקה */
+.btn-dan { 
+    background: #fef2f2; 
+    border: 1px solid #fecaca; 
+    color: var(--danger); 
+}
+.btn-dan:hover { 
+    background: var(--danger); 
+    color: white; 
+    border-color: var(--danger);
+    transform: translateY(-2px);
+}
+
+.btn-suc { 
+    background-color: var(--primary); 
+    color: white; 
+}
+
+/* ==========================================
+   4. שדות קלט
+   ========================================== */
+.input-field {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    color: var(--text-primary);
+    background-color: #fff;
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-field:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+
+/* ==========================================
+   5. תגיות סטטוס (Badges)
+   ========================================== */
+.badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+}
+
+.badge-cat { 
+    background: rgba(6, 78, 59, 0.88); 
+    color: #ffffff; 
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.badge-pending { 
+    background: #fef3c7; 
+    color: #b45309; 
+}
+
+.badge-approved { 
+    background: var(--emerald-light); 
+    color: var(--dark-green); 
+}
+
+/* ==========================================
+   6. גריד המודעות הדינמי
+   ========================================== */
+.grid, #ads-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 36px;
+    width: 100%;
+}
+
+/* ==========================================
+   7. כרטיסיית מודעה דינמית (.ad-card)
+   ========================================== */
+.ad-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    border: 1px solid var(--border-subtle);
+    position: relative;
+}
+
+/* פס תאורה ירוק ברחף */
+.ad-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--mint-accent));
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 5;
+}
+
+.ad-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--border-accent);
+}
+
+.ad-card:hover::before {
+    opacity: 1;
+}
+
+.ad-img-wrap {
+    position: relative;
+    height: 230px;
+    background: #f1f5f9;
+    overflow: hidden;
+}
+
+.ad-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.ad-card:hover .ad-img {
+    transform: scale(1.06);
+}
+
+.ad-badges {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    left: 14px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 3;
+}
+
+.ad-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 12px;
+}
+
+.ad-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--dark-green);
+    line-height: 1.35;
+    transition: var(--transition);
+}
+
+.ad-card:hover .ad-title {
+    color: var(--primary-hover);
+}
+
+.ad-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex-grow: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.ad-price {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--dark-green);
+    margin-top: 6px;
+    letter-spacing: -0.5px;
+}
+
+.ad-actions {
+    display: flex;
+    gap: 12px;
+    border-top: 1px dashed var(--border-subtle);
+    padding-top: 18px;
+    margin-top: auto;
+}
+
+/* ==========================================
+   8. חלון עריכה (Modal)
+   ========================================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(6, 78, 59, 0.4);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+    z-index: 1000;
+}
+
+.modal.active { 
+    opacity: 1; 
+    pointer-events: auto; 
+}
+
+.modal-content {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: var(--radius-xl);
+    width: 90%;
+    max-width: 520px;
+    box-shadow: var(--shadow-hover);
+    transform: translateY(20px) scale(0.95);
+    transition: var(--transition);
+    border: 1px solid var(--border-accent);
+}
+
+.modal.active .modal-content { 
+    transform: translateY(0) scale(1); 
+}
+
+.modal-header { 
+    margin-bottom: 24px; 
+    font-size: 22px; 
+    font-weight: 800; 
+    color: var(--dark-green);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 12px;
+}
+
+.form-group { 
+    margin-bottom: 18px; 
+}
+
+.form-group label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-size: 14px; 
+    font-weight: 700;
+    color: var(--text-primary); 
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* ==========================================
+   9. התאמה למסכים קטנים (Responsive)
+   ========================================== */
+@media (max-width: 850px) {
+    body {
+        padding: 40px 20px;
+    }
+
+    .title {
+        font-size: 28px;
+    }
+
+    .grid, #ads-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 24px;
+    }
+}

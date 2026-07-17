@@ -1,0 +1,489 @@
+/* ==========================================
+   1. משתנים גלובליים ואיפוס בסיסי
+   ========================================== */
+:root {
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --dark-green: #064e3b;
+    --accent: #34d399;
+    --danger: #ef4444;
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --radius-xl: 24px;
+    --radius-lg: 16px;
+    --radius-sm: 10px;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 12px 25px -5px rgba(0, 0, 0, 0.08);
+    --shadow-glow: 0 15px 35px rgba(16, 185, 129, 0.18);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* פס גלילה מעוצב */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+body {
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 50%, #e6f4f1 100%);
+    color: var(--text-main);
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+/* ==========================================
+   2. הדר עליון (Header Glassmorphism)
+   ========================================== */
+header {
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    margin: 20px auto 35px auto;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 14px 28px;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+header:hover {
+    box-shadow: var(--shadow-md);
+}
+
+#logo img {
+    max-width: 85px;
+    height: auto;
+    display: block;
+    transition: var(--transition);
+}
+
+#logo:hover img {
+    transform: scale(1.06);
+}
+
+/* כפתור חזרה לגלריה */
+.back-gallery-btn {
+    background: #f1f5f9;
+    color: var(--dark-green);
+    text-decoration: none;
+    padding: 10px 22px;
+    font-size: 14.5px;
+    font-weight: 700;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.back-gallery-btn:hover {
+    background: var(--dark-green);
+    color: #ffffff;
+    border-color: var(--dark-green);
+    transform: translateX(-4px);
+    box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
+}
+
+/* ==========================================
+   3. גריד ראשי למפרט המוצר (Product Grid Layout)
+   ========================================== */
+.product-page-wrapper {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto 60px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+/* ==========================================
+   4. אזור התמונה והפרטים המורחבים
+   ========================================== */
+.main-product-details {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* גלריית תמונה מודרנית עם אפקט זום רחף */
+.product-hero-gallery {
+    background: var(--card-bg);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    height: 440px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    padding: 12px;
+}
+
+#productImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: var(--radius-lg);
+    display: block;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.product-hero-gallery:hover #productImg {
+    transform: scale(1.06);
+}
+
+/* אינדיקטור להגדלת תמונה במעבר עכבר */
+.product-hero-gallery::after {
+    content: '🔍 לחץ להגדלה';
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(15, 23, 42, 0.75);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: var(--transition);
+    pointer-events: none;
+}
+
+.product-hero-gallery:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* כרטיסיית המידע הטקסטואלי */
+.info-card-premium {
+    background: var(--card-bg);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.info-card-premium:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.main-title-luxury {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--dark-green);
+    margin: 0 0 16px 0;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+}
+
+/* תגיות מידע נוסף (Pills) */
+.metadata-pills {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.pill-item {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.pill-item:hover {
+    border-color: var(--primary);
+    color: var(--dark-green);
+    background: #ffffff;
+}
+
+/* תיאור המוצר */
+.description-paragraph {
+    font-size: 15.5px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+    line-height: 1.8;
+    margin: 0;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 22px;
+}
+#itemTitle{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: bold;
+}
+
+/* ==========================================
+   5. סרגל צד - יצירת קשר ומחיר (Side Panel)
+   ========================================== */
+.side-contact-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 30px;
+}
+
+.deal-card-luxury {
+    background: var(--card-bg);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.deal-card-luxury::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--dark-green) 100%);
+}
+
+.price-label {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.price-amount-huge {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--dark-green);
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+
+
+
+/* פרופיל מוכר משודרג */
+.seller-profile-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.seller-avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+    position: relative;
+}
+
+/* נקודת ירוק פועם - מוכר מחובר (Live Online Badge) */
+.seller-avatar::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    background: #22c55e;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+}
+
+.seller-info h4 {
+    margin: 0 0 2px 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.seller-info p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+/* ==========================================
+   6. כפתורי יצירת קשר (Action Buttons)
+   ========================================== */
+.contact-action-btn {
+    width: 100%;
+    border: none;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: var(--transition);
+    margin-bottom: 12px;
+}
+
+/* כפתור טלפון */
+.btn-phone {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+}
+
+.btn-phone:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+/* כפתור צ'אט */
+.btn-chat {
+    background: #f1f5f9;
+    color: var(--dark-green);
+    border: 1px solid var(--border-color);
+}
+
+.btn-chat:hover {
+    background: #ffffff;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================
+   7. תיבת צ'אט נפתחת בהנפשה חלקה
+   ========================================== */
+.chat-input-wrapper {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.chat-input-wrapper.open-chat {
+    max-height: 220px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.chat-textarea {
+    width: 100%;
+    height: 95px;
+    border-radius: var(--radius-lg);
+    border: 2px solid var(--border-color);
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--text-main);
+    resize: none;
+    background: #f8fafc;
+    transition: var(--transition);
+    outline: none;
+}
+
+.chat-textarea:focus {
+    border-color: var(--primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+}
+
+.btn-send-message {
+    background: var(--dark-green);
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-send-message:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+/* ==========================================
+   8. התאמה לרשתות ומסכים קטנים (Responsive)
+   ========================================== */
+@media (max-width: 900px) {
+    .product-page-wrapper {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .product-hero-gallery {
+        height: 320px;
+    }
+
+    .side-contact-panel {
+        position: static;
+    }
+
+    header {
+        width: 100%;
+        margin: 0 0 20px 0;
+        border-radius: 0;
+    }
+}

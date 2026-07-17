@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style/all_users.css">
+</head>
+<body>
+    
+
+<div class="container">
+    <header class="header">
+        <a href="menager.html">חזרה לאיזור הניהול</a>
+        <h1 class="title">ניהול לקוחות מערכת</h1>
+        <div class="counter">סה"כ לקוחות: <strong id="total-count">3</strong></div>
+    </header>
+
+    <main class="card">
+        <div class="table-wrap">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>לקוח</th>
+                        <th>אימייל</th>
+                        <th>טלפון</th>
+                        <th>סיסמה</th>
+                        <th>פעולות</th>
+                    </tr>
+                </thead>
+                <tbody id="client-rows">
+                    </tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<div class="modal" id="edit-modal">
+    <div class="modal-content">
+        <h3 class="modal-header">עריכת פרטי לקוח</h3>
+        <form id="edit-form">
+            <input type="hidden" id="edit-id">
+            <div class="form-group">
+                <label for="edit-name">שם מלא</label>
+                <input type="text" id="edit-name" class="input-field" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-email">דואר אלקטרוני</label>
+                <input type="email" id="edit-email" class="input-field" required>
+            </div>
+            <div class="form-group">
+                <label for="edit-phone">טלפון</label>
+                <input type="tel" id="edit-phone" class="input-field" required>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-sec" onclick="closeModal()">ביטול</button>
+                <button type="submit" class="btn btn-prm">שמירת שינויים</button>
+            </div>
+        </form>
+    </div>
+</div>
+    <script src="../script/data.js"></script>
+    <script src="../script/ls.js"></script>
+    <script src="../script/all_users.js"></script>
+</body>
+</html>

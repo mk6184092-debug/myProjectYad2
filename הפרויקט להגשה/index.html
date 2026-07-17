@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יד 2 - ברוכים הבאים</title>
+    <link rel="stylesheet" href="style/basic.css">
+    <link rel="stylesheet" href="style/index.css"> 
+</head>
+<body>
+    
+    <main class="welcome-container">
+        
+        <!-- אזור המותג והלוגו החי -->
+        <header class="brand-space">
+            <div class="animated-logo">
+                <img src="img/001.gif" alt="יד 2 לוגו">
+            </div>
+            <h1 class="welcome-title">איך תרצו להיכנס היום? ✨</h1>
+            <p class="welcome-subtitle">הזירה הגדולה ביותר בישראל לקנייה, מכירה וכל מה שביניהם</p>
+            <p id="clockElement"></p>
+        </header>
+
+        <!-- רשת האפשרויות המקפיצה -->
+        <div class="gateway-grid">
+            
+            <!-- 1. לקוח רשום -->
+            <button id="oldCustomer" class="gate-card">
+                <div class="gate-icon">🔐</div>
+                <h3>לקוח רשום</h3>
+                <p>כניסה מהירה לחשבון שלך, ניהול מודעות וצ'אטים</p>
+            </button>
+
+            <!-- 2. לקוח חדש - מודגש -->
+            <button id="newCustomer" class="gate-card highlight-gate"">
+                <div class="gate-icon">👤</div>
+                <h3>לקוח חדש</h3>
+                <p>הצטרפו אלינו בחינם והתחילו לפרסם ולמכור מיד</p>
+            </button>
+
+            <!-- 3. אורח -->
+            <button id="guest" class="gate-card" >
+                <div class="gate-icon">👀</div>
+                <h3>כניסה כאורח</h3>
+                <p>סיור חופשי בלוח המכירות ללא צורך בהרשמה</p>
+            </button>
+
+            <!-- 4. מנהל מערכת -->
+            <button id="enterLikeMenager" class="gate-card" >
+                <div class="gate-icon">🛠️</div>
+                <h3>מנהל מערכת</h3>
+                <p>גישה לפנל הניהול, בקרה וסטטיסטיקות האתר</p>
+            </button>
+
+        </div>
+
+        <footer class="gateway-footer">
+            צריך עזרה? <a href="#">מרכז התמיכה של יד 2</a> תמיד זמין בשבילך.
+        </footer>
+
+    </main>
+
+    <script src="script/data.js"></script>
+    <script src="script/ls.js"></script>
+    <script src="script/index.js"></script>
+
+</body>
+</html>5

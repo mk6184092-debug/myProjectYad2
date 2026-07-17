@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יד 2 - פרסום מודעה חדשה</title>
+    <link rel="stylesheet" href="../style/addNewProduct.css">  
+</head>
+<body>
+
+    <!-- כפתור חזרה קומפקטי עליון -->
+    <div style="max-width: 800px; width: 100%; text-align: left; margin-bottom: 10px;">
+        <a href="user.html" class="btn-cancel" style="padding: 8px 20px; font-size: 13px;">← חזרה לאזור האישי</a>
+    </div>
+
+    <main class="form-container">
+        
+        <header class="form-header">
+            <h1>להקפיץ מודעה חדשה לאוויר 🚀</h1>
+            <p>מלא את הפרטים ותגיע למאות אלפי קונים פוטנציאליים תוך דקות</p>
+        </header>
+
+        <form id="addProductForm">
+            
+            <!-- שלב 1: בחירת קטגוריה -->
+            <section class="form-step">
+                <h3><span class="step-number">1</span> מה אתם מוכרים?</h3>
+                <div class="category-grid">
+                    <div class="category-item active" data-category="electronics">
+                        <div class="category-icon">📱</div>
+                        <div>אלקטרוניקה</div>
+                    </div>
+                    <div class="category-item" data-category="vehicles">
+                        <div class="category-icon">🚗</div>
+                        <div>רכבים</div>
+                    </div>
+                    <div class="category-item" data-category="apartments">
+                        <div class="category-icon">🏠</div>
+                        <div>נדל"ן</div>
+                    </div>
+                    <div class="category-item" data-category="furnitures">
+                        <div class="category-icon">🛋️</div>
+                        <div>ריהוט</div>
+                    </div>
+                    <div class="category-item" data-category="tools">
+                        <div class="category-icon">🔧</div>
+                        <div>כלי עבודה</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- שלב 2: פרטי המוצר -->
+            <section class="form-step">
+                <h3><span class="step-number">2</span> ספרו לנו על הפריט</h3>
+                
+                
+                    <div class="input-group">
+                    <div class="input-field full-width">
+                        <label for="productTitle">כותרת המודעה *</label>
+                        <input name="name" type="text" id="productTitle" placeholder="לדוגמה: פלפון 15 פרו 256GB כמו חדש" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="productPrice">מחיר (ב-₪) *</label>
+                        <input name="price" type="number" id="productPrice" placeholder="0" min="1" required>
+                    </div>
+                    <div class="input-field">
+                        <label for="productCondition">מצב המוצר</label>
+                        <select name="condition" id="productCondition">
+                            <option value="new">חדש באריזה</option>
+                            <option value="like-new">כמו חדש</option>
+                            <option value="used">משומש במצב טוב</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-field full-width">
+                        <label for="productDesc">תיאור חופשי ומפורט</label>
+                        <textarea name="description" id="productDesc" rows="4" placeholder="כאן כדאי לפרט על תכונות המוצר, סיבת המכירה וגמישות במחיר..."></textarea>
+                    </div>
+                </div>
+                
+            </section>
+
+            <!-- שלב 3: תמונות ומדיה -->
+            <section class="form-step">
+                <h3><span class="step-number">3</span> תמונות שוות אלף מילים</h3>
+                <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📸</div>
+                    <strong>לחצו כאן או גררו תמונות לכאן</strong>
+                    <p style="font-size: 13px; color: var(--text-muted); margin: 5px 0 0 0;">ניתן להעלות עד 5 תמונות ברורות</p>
+                    <input type="file" id="fileInput" multiple style="display: none;" accept="image/*">
+                </div>
+            </section>
+
+            <!-- כפתורי סיום -->
+            <div class="form-actions">
+                <a href="user.html" class="btn-cancel">ביטול</a>
+                <button type="submit" class="btn-submit">פרסם מודעה עכשיו ✨</button>
+            </div>
+
+        </form>
+
+    </main>
+    <script src="../script/data.js"></script>
+    <script src="../script/ls.js"></script>
+    <script src="../script/addNewProduct.js"></script>
+
+</body>
+</html>

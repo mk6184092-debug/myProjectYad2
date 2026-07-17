@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יד 2 - אזור מנהל מערכת</title>
+    <link rel="stylesheet" href="../style/menager.css">
+</head>
+<body>
+
+    <header class="admin-header">
+        <div id="logo"><img src="../img/001.gif"></div>
+        <div class="welcome-text">
+            <h1>שלום, מנהל המערכת 👋</h1>
+            <p>ברוך הבא לאזור האישי שלך. כאן תוכל לנהל, לעקוב ולשלוט בכל הפעילויות באתר.</p>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        
+        <div class="dashboard-card">
+            <div  class="card-icon">👥</div>
+            <h3>ניהול משתמשים</h3>
+            <p>צפייה בלקוחות רשומים, חסימת משתמשים, ועדכון הרשאות מערכת.</p>
+            <button id="all_users" class="card-btn">כניסה לניהול</button>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">📝</div>
+            <h3>ניהול מודעות</h3>
+            <p>אישור מודעות חדשות, עריכה או מחיקה של מודעות שעוברות על התקנון.</p>
+            <button class="card-btn" id="all_ads">לכל המודעות</button>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">📊</div>
+            <h3>סטטיסטיקות ודוחות</h3>
+            <p>נתוני כניסות לאתר, גרפים של מכירות ומודעות מובילות בזמן אמת.</p>
+            <button class="card-btn inDevelop" >צפייה בדוחות</button>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">📁</div>
+            <h3>ניהול קטגוריות</h3>
+            <p>הוספה, עריכה או מחיקה של קטגוריות ותתי-קטגוריות באתר.</p>
+            <button class="card-btn inDevelop" >עריכת קטגוריות</button>
+        </div>
+
+        <div class="dashboard-card">
+            <div class="card-icon">⚙️</div>
+            <h3>הגדרות מערכת</h3>
+            <p>עדכון פרטי האתר, שינוי סיסמאות מנהל והגדרות אבטחה מתקדמות.</p>
+            <button class="card-btn inDevelop">להגדרות</button>
+        </div>
+
+        <div class="dashboard-card logout-card">
+            <div class="card-icon">🚪</div>
+            <h3>התנתקות</h3>
+            <p>יציאה מאובטחת מאזור המנהל וחזרה לדף הבית הראשי.</p>
+            <button class="card-btn btn-logout" onclick="window.location.href='../index.html'">התנתק מהמערכת</button>
+        </div>
+
+    </main>
+    <script src="../script/data.js"></script>
+    <script src="../script/ls.js"></script>
+    <script src="../script/menager.js"></script>
+
+</body>
+</html>
